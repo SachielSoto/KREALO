@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KREALO | Agencia Boutique de Marketing</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=Montserrat:wght@900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+
+        
+        :root {
+            --rosa-premium: #ff007a;
+            --amarillo-vibrante: #fff200;
+            --azul-electrico: #00b2ff;
+            --negro-profundo: #0f0f0f;
+            --blanco-nieve: #ffffff;
+            --gris-suave: #f8f9fa;
+            --shadow-3d: 0 20px 50px rgba(0, 0, 0, 0.08);
+            --transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--blanco-nieve);
+            color: var(--negro-profundo);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* --- Navegación Flotante --- */
+        nav {
+            padding: 20px 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        /* Estilo base del logo en el menú - CORREGIDO */
+        .nav-logo img {
+            height: 45px;
+            width: auto;
+            display: block;
+            transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+            filter: drop-shadow(0 2px 5px rgba(0,0,0,0.05));
+            position: relative;
+            animation: logoEntrance 1s ease-out forwards;
+        } /* <-- Corregido el cierre de llave aquí */
+
+        @keyframes logoEntrance {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Animación al pasar el mouse */
+        .nav-logo:hover img {
+            transform: scale(1.1) rotate(-2deg);
+            filter: drop-shadow(0 8px 15px rgba(255, 0, 122, 0.2));
+        }
+
+        /* Efecto de Brillo de Entrada (Shimmer) */
+        .nav-logo {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+        }
+
+        .nav-logo::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(
+                to right, 
+                rgba(255, 255, 255, 0) 0%, 
+                rgba(255, 255, 255, 0.8) 50%, 
+                rgba(255, 255, 255, 0) 100%
+            );
+            transform: skewX(-25deg);
+            transition: none;
+        }
+
+        .nav-logo:hover::after {
+            left: 150%;
+            transition: all 0.7s ease-in-out;
+        }
+
+        .nav-links a {
+            color: var(--negro-profundo);
+            text-decoration: none;
+            margin-left: 35px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--rosa-premium);
+        }
+
+        /* --- Hero Section 3D --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle at 80% 20%, rgba(255, 242, 0, 0.15), transparent),
+                        radial-gradient(circle at 20% 80%, rgba(255, 0, 122, 0.1), transparent);
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* --- Efecto Eléctrico para el Logo Central (Nuevo y Corregido) --- */
+        .hero-logo-container {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 30px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero-logo-img {
+            max-width: 450px;
+            width: 80vw;
+            height: auto;
+            display: block;
+            /* Combina el aura de rayos cambiantes y un parpadeo constante de energía */
+            animation: electric-glow 4s ease-in-out infinite alternate, flicker 0.1s infinite;
+        }
+
+        /* Brillo de rayos eléctricos de colores neón */
+        @keyframes electric-glow {
+            0% {
+                filter: drop-shadow(0 0 10px rgba(255, 0, 122, 0.7)) 
+                        drop-shadow(0 0 25px rgba(255, 0, 122, 0.3));
+            }
+            50% {
+                filter: drop-shadow(0 0 15px rgba(255, 242, 0, 0.8)) 
+                        drop-shadow(0 0 30px rgba(255, 242, 0, 0.4));
+            }
+            100% {
+                filter: drop-shadow(0 0 12px rgba(0, 178, 255, 0.7)) 
+                        drop-shadow(0 0 28px rgba(0, 178, 255, 0.3));
+            }
+        }
+
+        /* Parpadeo eléctrico sutil */
+        @keyframes flicker {
+            0% { opacity: 0.97; }
+            50% { opacity: 1; }
+            100% { opacity: 0.98; }
+        }
+
+        /* Rayo de luz de energía que cruza el logo */
+        .hero-logo-container::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -150%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                120deg,
+                transparent,
+                rgba(255, 255, 255, 0.1),
+                rgba(255, 255, 255, 0.8) 50%,
+                rgba(255, 255, 255, 0.1),
+                transparent
+            );
+            transform: skewX(-30deg);
+            animation: energy-sweep 3.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+            mix-blend-mode: overlay;
+            pointer-events: none;
+        }
+
+        @keyframes energy-sweep {
+            0% { left: -150%; }
+            40%, 100% { left: 150%; }
+        }
+
+        .hero-slogan {
+            font-size: 1.2rem;
+            letter-spacing: 4px;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--negro-profundo);
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .hero-slogan::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(to right, var(--rosa-premium), var(--amarillo-vibrante));
+            border-radius: 10px;
+        }
+
+        .cta-button {
+            background: var(--negro-profundo);
+            color: var(--blanco-nieve);
+            padding: 20px 45px;
+            border-radius: 100px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            text-transform: uppercase;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            transition: var(--transition);
+            border: 1px solid transparent;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-8px) scale(1.05);
+            background: var(--rosa-premium);
+            box-shadow: 0 20px 40px rgba(255, 0, 122, 0.3);
+        }
+
+        /* --- Servicios (Glassmorphism) --- */
+        .services {
+            padding: 120px 10%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            background: var(--gris-suave);
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.7);
+            padding: 60px 40px;
+            border-radius: 35px;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: var(--shadow-3d);
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .card:hover {
+            transform: translateY(-15px) rotate(1deg);
+            background: var(--blanco-nieve);
+            box-shadow: 0 40px 70px rgba(0,0,0,0.06);
+        }
+
+        .card i {
+            font-size: 3.5rem;
+            background: linear-gradient(45deg, var(--rosa-premium), var(--amarillo-vibrante));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 25px;
+            display: inline-block;
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        /* --- Instagram Gallery --- */
+        .instagram-preview {
+            padding: 100px 10%;
+            text-align: center;
+        }
+
+        .insta-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-top: 50px;
+        }
+
+        .insta-item {
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+            transition: var(--transition);
+            aspect-ratio: 1;
+        }
+
+        .insta-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .insta-item:hover {
+            transform: scale(1.03);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.12);
+        }
+
+        /* --- WhatsApp 3D --- */
+        .whatsapp-float {
+            position: fixed;
+            width: 70px;
+            height: 70px;
+            bottom: 40px;
+            right: 40px;
+            background: #25d366;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 38px;
+            z-index: 1000;
+            box-shadow: 0 15px 35px rgba(37, 211, 102, 0.4);
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            transform: rotate(15deg) scale(1.15);
+        }
+
+        /* --- Footer --- */
+        footer {
+            padding: 80px 10%;
+            background: var(--negro-profundo);
+            color: var(--blanco-nieve);
+            text-align: center;
+        }
+
+        .social-icons {
+            margin-bottom: 40px;
+        }
+
+        .social-icons a {
+            font-size: 2rem;
+            color: var(--blanco-nieve);
+            margin: 0 20px;
+            transition: var(--transition);
+        }
+
+        .social-icons a:hover {
+            color: var(--amarillo-vibrante);
+            transform: translateY(-5px);
+        }
+
+        /* Animations */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .insta-grid { grid-template-columns: repeat(2, 1fr); }
+            .hero-logo-img { max-width: 300px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="Imagenes/Logo_Krealo_central2.png" class="nav-logo">
+            <img src="Imagenes/Logo_Krealo_central2.png" alt="KREALO">
+        </a>
+        <div class="nav-links">
+            <a href="#servicios">Estrategia</a>
+            <a href="#portafolio">Portafolio</a>
+            <a href="#contacto">Contacto</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-logo-container">
+            <img src="Imagenes/Logo_Krealo_central2.png" alt="KREALO" class="hero-logo-img">
+        </div>
+        <p class="hero-slogan">Visualiza • Diseña • Impacta</p>
+        <a href="#contacto" class="cta-button">Iniciar Proyecto</a>
+    </section>
+
+    <section id="servicios" class="services">
+        <div class="card">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            <h3>Visualiza</h3>
+            <p>Branding estratégico y dirección creativa que posiciona tu marca en el mercado actual.</p>
+        </div>
+        <div class="card">
+            <i class="fa-solid fa-palette"></i>
+            <h3>Diseña</h3>
+            <p>Contenido visual de alto nivel optimizado para Reels, TikTok y plataformas digitales.</p>
+        </div>
+        <div class="card">
+            <i class="fa-solid fa-rocket"></i>
+            <h3>Impacta</h3>
+            <p>Publicidad digital y crecimiento orgánico diseñado para convertir audiencias en clientes.</p>
+        </div>
+    </section>
+
+    <section id="portafolio" class="instagram-preview">
+        <h2 style="font-size: 2.5rem; font-weight: 800; margin-bottom: 10px;">Somos Kréalo</h2>
+        <p style="color: #888;">Nuestra visión plasmada en contenido real.</p>
+        <div class="insta-grid">
+            <div class="insta-item"><img src="Imagenes/Nuestro_trabajo/Transformamos.png" alt="Work 1"></div>
+            <div class="insta-item"><img src="Imagenes/Nuestro_trabajo/DTF.png" alt="Work 2"></div>
+            <div class="insta-item"><img src="Imagenes/Nuestro_trabajo/Folders.png" alt="Work 3"></div>
+            <div class="insta-item"><img src="Imagenes/Nuestro_trabajo/Gorras.png" alt="Work 4"></div>
+            <div class="insta-item"><img src="Imagenes/Nuestro_trabajo/Rot_veh.png" alt="Wok 5"></div>
+            <div class="insta-item"><img src="Imagenes/Nuestro_trabajo/Stickers.png" alt="Work 6"></div>
+        </div>
+    </section>
+
+    <a href="https://wa.me/527714048123" class="whatsapp-float" target="_blank" rel="noopener noreferrer">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+    
+<section id="contacto" class="location-section">
+    <div class="background-glow"></div>
+    
+    <div class="location-container">
+        <div class="contact-data">
+            <span class="badge-premium">Comienza ahora</span>
+            <h2 class="section-title">¿Listo para <br><span class="text-gradient">KREAR?</span></h2>
+            <p class="contact-description">Impulsa tu marca con una estrategia que realmente vibre. Estamos en el corazón de Hidalgo.</p>
+            
+            <div class="contact-grid">
+                <a href="https://www.google.com/maps/place/Agencia+de+Marketing+y+Publicidad+en+Pachuca+%7C+Kr%C3%A9alo/@19.9947959,-98.720402,16.75z/data=!4m6!3m5!1s0x85d1a5ba2a559d9d:0x1a218e884fb70c28!8m2!3d19.995118!4d-98.7176566!16s%2Fg%2F11mlyjkf34?entry=ttu&g_ep=EgoyMDI2MDQyOS4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="glass-card">
+                    <div class="card-content">
+                        <div class="icon-circle">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <div class="text-group">
+                            <label>Visítanos</label>
+                            <p>Hacienda Margarita, Mineral de la Reforma, Hgo.</p>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="tel:+527714048123" class="glass-card">
+                    <div class="card-content">
+                        <div class="icon-circle">
+                            <i class="fa-solid fa-phone"></i>
+                        </div>
+                        <div class="text-group">
+                            <label>Llámanos</label>
+                            <p>771 404 8123</p>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="https://wa.me/527714048123" target="_blank" class="glass-card whatsapp-highlight">
+                    <div class="card-content">
+                        <div class="icon-circle">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </div>
+                        <div class="text-group">
+                            <label>WhatsApp</label>
+                            <p>Atención Inmediata</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <div class="map-interactive-container">
+            <div class="map-frame">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3747.5311221782294!2d-98.7058869!3d20.0699478!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d10500130932c5%3A0xc07a216263889f0!2sAgencia%20de%20Marketing%20y%20Publicidad%20en%20Pachuca%20%7C%20Kr%C3%A9alo!5e0!3m2!1ses-419!2smx!4v1714580000000!5m2!1ses-419!2smx" 
+                    width="100%" 
+                    height="100%" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+            <div class="map-decoration"></div>
+        </div>
+    </div>
+</section>
+<div id="projectModal" class="modal-overlay">
+    <div class="modal-content">
+        <button class="close-modal">&times;</button>
+        <div class="modal-header">
+            <span class="badge-premium">Contacto Directo</span>
+            <h2>Cuéntanos tu <span class="text-gradient">Idea</span></h2>
+            <p>Déjanos tus datos y un estratega se pondrá en contacto contigo.</p>
+        </div>
+        
+        <form id="contactForm" class="project-form">
+            <div class="input-group">
+                <i class="fa-solid fa-user"></i>
+                <input type="text" id="nombre" name="nombre" placeholder="Tu nombre completo" required>
+            </div>
+            
+            <div class="input-group">
+                <i class="fa-solid fa-briefcase"></i>
+                <input type="text" id="empresa" name="empresa" placeholder="Nombre de tu empresa (Opcional)">
+            </div>
+            
+            <div class="input-group">
+                <i class="fa-solid fa-phone"></i>
+                <input type="tel" id="telefono" name="telefono" placeholder="Número de WhatsApp" required>
+            </div>
+            
+            <div class="input-group">
+                <i class="fa-solid fa-rocket"></i>
+                <select id="asunto" name="asunto" required>
+                    <option value="" disabled selected>Selecciona un servicio</option>
+                    <option value="branding">Branding & Diseño</option>
+                    <option value="redes">Gestión de Redes / Reels</option>
+                    <option value="ads">Publicidad Digital (Ads)</option>
+                    <option value="otro">Otro Proyecto Especial</option>
+                </select>
+            </div>
+            
+            <div class="input-group">
+                <textarea id="mensaje" name="mensaje" rows="4" placeholder="Cuéntanos más sobre tu proyecto..." required></textarea>
+            </div>
+            
+            <button type="submit" class="submit-btn">
+                Enviar Propuesta <i class="fa-solid fa-paper-plane"></i>
+            </button>
+        </form>
+    </div>
+</div>
+
+<style>
+/* --- ESTILOS DE LA SECCIÓN DE CONTACTO (MODO CLARO) --- */
+.location-section {
+    padding: 100px 10%;
+    background: #ffffff;
+    position: relative;
+}
+
+.location-container {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.section-title {
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    margin: 20px 0;
+}
+
+.contact-description {
+    color: #666;
+    margin-bottom: 40px;
+    font-size: 1.1rem;
+}
+
+/* Tarjetas de contacto claras */
+.contact-grid { display: flex; flex-direction: column; gap: 20px; }
+
+.contact-card-light {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 25px;
+    background: #f8f9fa;
+    border-radius: 25px;
+    text-decoration: none;
+    color: #0f0f0f;
+    transition: all 0.4s ease;
+    border: 1px solid rgba(0,0,0,0.03);
+}
+
+.contact-card-light:hover {
+    background: white;
+    transform: translateX(10px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.06);
+    border-color: #ff007a;
+}
+
+.icon-box {
+    width: 55px;
+    height: 55px;
+    background: white;
+    border-radius: 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.4rem;
+    color: #ff007a;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+    transition: 0.4s;
+}
+
+.contact-card-light:hover .icon-box {
+    background: #ff007a;
+    color: white;
+    transform: scale(1.1) rotate(-5deg);
+}
+
+.map-wrapper {
+    height: 550px;
+    border-radius: 40px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.08);
+    border: 10px solid white;
+}
+
+/* --- ESTILOS DEL MODAL Y FORMULARIO --- */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(10px);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.modal-overlay.active { display: flex; opacity: 1; }
+
+.modal-content {
+    background: white;
+    width: 95%;
+    max-width: 500px;
+    padding: 40px;
+    border-radius: 35px;
+    position: relative;
+    transform: translateY(40px);
+    transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.modal-overlay.active .modal-content { transform: translateY(0); }
+
+.close-modal {
+    position: absolute;
+    top: 20px; right: 20px;
+    background: #f0f0f0;
+    border: none;
+    width: 35px; height: 35px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.project-form { display: flex; flex-direction: column; gap: 15px; }
+
+.input-group { position: relative; }
+
+.input-group i {
+    position: absolute;
+    left: 20px; top: 18px;
+    color: #ccc;
+    transition: 0.3s;
+}
+
+.input-group input, .input-group select, .input-group textarea {
+    width: 100%;
+    padding: 15px 15px 15px 50px;
+    border-radius: 15px;
+    border: 1px solid #eee;
+    background: #f8f9fa;
+    font-family: inherit;
+    outline: none;
+}
+
+.input-group textarea { padding-left: 20px; }
+
+.input-group input:focus, .input-group select:focus {
+    border-color: #ff007a;
+    background: white;
+}
+
+.submit-btn {
+    background: #0f0f0f;
+    color: white;
+    padding: 18px;
+    border: none;
+    border-radius: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.4s;
+}
+
+.submit-btn:hover {
+    background: #ff007a;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(255, 0, 122, 0.2);
+}
+
+@media (max-width: 992px) {
+    .location-container { grid-template-columns: 1fr; }
+    .map-wrapper { height: 350px; }
+}
+</style>
+
+<script>
+    const modal = document.getElementById('projectModal');
+    const openBtns = document.querySelectorAll('.cta-button'); // Aplica a todos los botones con esta clase
+    const closeBtn = document.querySelector('.close-modal');
+
+    // Función para abrir
+    openBtns.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+    });
+
+    // Función para cerrar
+    closeBtn.addEventListener('click', () => {
+        modal.classList.remove('active');
+        document.body.style.overflow = 'auto';
+    });
+
+    // Cerrar al hacer clic fuera
+    window.addEventListener('click', (e) => {
+        if (e.target === modal) {
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+    });
+
+    // Simulación de envío
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const btn = this.querySelector('.submit-btn');
+        btn.innerHTML = 'Enviando...';
+        
+        setTimeout(() => {
+            alert('¡Propuesta recibida! Nos pondremos en contacto contigo pronto.');
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+            this.reset();
+            btn.innerHTML = 'Enviar Propuesta <i class="fa-solid fa-paper-plane"></i>';
+        }, 1500);
+    });
+</script>
+
+<style>
+/* VARIABLES DE DISEÑO KREALO */
+:root {
+    --primary-pink: #ff007f;
+    --dark-bg: #0a0a0a;
+    --glass-bg: rgba(255, 255, 255, 0.03);
+    --transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.location-section {
+    position: relative;
+    padding: 100px 8%;
+    background: var(--dark-bg);
+    overflow: hidden;
+    color: white;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.background-glow {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(255,0,127,0.1) 0%, transparent 70%);
+    z-index: 0;
+}
+
+.location-container {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.badge-premium {
+    background: var(--primary-pink);
+    color: white;
+    padding: 6px 16px;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.section-title {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    line-height: 1.1;
+    margin: 20px 0;
+    font-weight: 900;
+}
+
+.text-gradient {
+    background: linear-gradient(90deg, #ff007f, #ff8c00);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;
+    animation: floating 3s ease-in-out infinite;
+}
+
+.contact-description {
+    color: #a0a0a0;
+    margin-bottom: 40px;
+    font-size: 1.1rem;
+    max-width: 450px;
+}
+
+/* TARJETAS GLASSMORPHISM */
+.contact-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.glass-card {
+    position: relative;
+    background: var(--glass-bg);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255,255,255,0.08);
+    padding: 22px;
+    border-radius: 24px;
+    text-decoration: none;
+    color: white;
+    transition: var(--transition);
+    animation: fadeInUp 0.8s ease backwards;
+}
+
+.glass-card:hover {
+    transform: perspective(1000px) rotateX(2deg) translateX(10px);
+    background: rgba(255, 255, 255, 0.07);
+    border-color: var(--primary-pink);
+    box-shadow: 0 15px 35px rgba(255, 0, 127, 0.15);
+}
+
+.card-content {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.icon-circle {
+    width: 55px;
+    height: 55px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.4rem;
+    color: var(--primary-pink);
+    transition: 0.4s;
+}
+
+.glass-card:hover .icon-circle {
+    background: var(--primary-pink);
+    color: white;
+    transform: scale(1.1) rotate(10deg);
+}
+
+.text-group label {
+    display: block;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    color: var(--primary-pink);
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.text-group p {
+    font-size: 1rem;
+    font-weight: 500;
+    margin: 0;
+}
+
+/* CONTENEDOR DEL MAPA */
+.map-interactive-container {
+    position: relative;
+    height: 500px;
+    animation: fadeInUp 1s ease 0.3s backwards;
+}
+
+.map-frame {
+    width: 100%;
+    height: 100%;
+    border-radius: 35px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.1);
+    filter: grayscale(0.2) contrast(1.1);
+    transition: 0.6s;
+}
+
+.map-frame:hover {
+    filter: grayscale(0);
+    transform: scale(1.01);
+}
+
+.map-decoration {
+    position: absolute;
+    bottom: -15px;
+    right: -15px;
+    width: 80px;
+    height: 80px;
+    border-bottom: 4px solid var(--primary-pink);
+    border-right: 4px solid var(--primary-pink);
+    border-radius: 0 0 25px 0;
+    z-index: -1;
+}
+
+/* ANIMACIONES */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes floating {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+/* Retrasos para tarjetas */
+.glass-card:nth-child(1) { animation-delay: 0.2s; }
+.glass-card:nth-child(2) { animation-delay: 0.4s; }
+.glass-card:nth-child(3) { animation-delay: 0.6s; }
+
+/* MÓVIL */
+@media (max-width: 992px) {
+    .location-container {
+        grid-template-columns: 1fr;
+        gap: 50px;
+    }
+    .map-interactive-container {
+        height: 350px;
+    }
+    .section-title {
+        font-size: 2.8rem;
+    }
+}
+</style>
+    <footer>
+        <div class="social-icons">
+            <a href="https://www.instagram.com/krealo.dk/" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://www.facebook.com/672267862645786" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
+        </div>
+        <p style="opacity: 0.6; font-size: 0.9rem; letter-spacing: 2px;">© 2026 KREALO AGENCY | PREMIUM DIGITAL MARKETING</p>
+    </footer>
+
+</body>
+
+</html>
